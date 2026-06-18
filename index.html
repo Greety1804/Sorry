@@ -1,0 +1,219 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#ff758c,#ff7eb3,#ff9a9e,#fad0c4);
+    background-size:400% 400%;
+    animation:bgMove 10s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    text-align:center;
+    color:white;
+    padding:20px;
+    max-width:700px;
+}
+
+.heart{
+    width:100px;
+    height:100px;
+    background:red;
+    margin:0 auto 40px;
+    position:relative;
+    transform:rotate(-45deg);
+    animation:beat 1s infinite;
+}
+
+.heart::before,
+.heart::after{
+    content:'';
+    width:100px;
+    height:100px;
+    background:red;
+    border-radius:50%;
+    position:absolute;
+}
+
+.heart::before{
+    top:-50px;
+    left:0;
+}
+
+.heart::after{
+    left:50px;
+    top:0;
+}
+
+@keyframes beat{
+    0%,100%{
+        transform:rotate(-45deg) scale(1);
+    }
+    50%{
+        transform:rotate(-45deg) scale(1.2);
+    }
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:1.3rem;
+    margin-bottom:25px;
+    line-height:1.8;
+}
+
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:white;
+    color:#ff4d79;
+}
+
+#yesBtn:hover{
+    transform:scale(1.1);
+}
+
+#noBtn{
+    background:#ff4d79;
+    color:white;
+    position:relative;
+}
+
+#response{
+    margin-top:20px;
+    font-size:1.5rem;
+    font-weight:bold;
+}
+
+.float-heart{
+    position:absolute;
+    font-size:30px;
+    animation:floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-800px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="heart"></div>
+
+    <h1 id="title"></h1>
+
+    <p>
+        Hello mr.Hariiileluuu<br><br>
+        I know I hurt you i should have handle this in different way.<br>
+        I never wanted to lose you. 🥺<br>
+        Every moment without your smile feels incomplete.<br>
+        Please  come back to me like old times. 💕
+    </p>
+
+    <button id="yesBtn" onclick="forgiveMe()">Yes, I will ❤️</button>
+    <button id="noBtn">No 😒</button>
+
+    <div id="response"></div>
+
+</div>
+
+<script>
+
+// Typing Effect
+const text = "I'm Really Sorry ❤️";
+let i = 0;
+
+function typeText(){
+    if(i < text.length){
+        document.getElementById("title").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeText,100);
+    }
+}
+typeText();
+
+
+// No Button Escapes
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 100);
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+
+// Yes Button Action
+function forgiveMe(){
+
+    document.getElementById("response").innerHTML =
+    "Yayyyy! ❤️ Thank You For Forgiving Me 🥺💕";
+
+    for(let i=0;i<80;i++){
+
+        let heart = document.createElement("div");
+
+        heart.innerHTML = "❤️";
+        heart.classList.add("float-heart");
+
+        heart.style.left = Math.random()*window.innerWidth + "px";
+        heart.style.bottom = "0px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },4000);
+    }
+}
+
+</script>
+
+</body>
+</html>
